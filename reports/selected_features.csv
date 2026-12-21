@@ -1,0 +1,19 @@
+Selected Feature
+vibration_rms_mm_s
+vibration_peak_mm_s
+num_sensor_alerts_last_7d
+vibration_kurtosis
+num_sensor_alerts_last_30d
+vibration_difference
+asset_age_years
+ai_health_index_score
+asset_age_group_Very Old
+acoustic_emission_db
+bearing_temp_c
+asset_model_generation
+current_imbalance_pct
+prior_failures_last_12m
+vibration_trend_7d_delta
+asset_age_group_New
+current_imbalance_category_Low
+current_imbalance_category_High

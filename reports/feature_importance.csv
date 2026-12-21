@@ -1,0 +1,90 @@
+Feature,Importance
+vibration_rms_mm_s,0.1502591
+vibration_kurtosis,0.1093628
+num_sensor_alerts_last_7d,0.079117395
+asset_age_years,0.07255483
+ai_health_index_score,0.04542402
+bearing_temp_c,0.031042207
+prior_failures_last_12m,0.027457044
+num_sensor_alerts_last_30d,0.026004082
+has_been_run_above_rated_load_last_7d,0.024413599
+operating_environment_Harsh / Corrosive,0.021847524
+bearing_temp_trend_7d_delta_c,0.021037927
+current_imbalance_pct,0.019742975
+vibration_trend_7d_delta,0.018658437
+acoustic_emission_db,0.01708095
+operating_environment_Outdoor,0.014189817
+scheduled_pm_due_within_7d,0.014049007
+operating_hours_since_last_pm,0.012380171
+operating_environment_Indoor Industrial,0.012172396
+facility_id_FAC-0009,0.01149007
+operating_environment_Indoor Clean,0.01003709
+asset_model_generation,0.009953315
+motor_winding_temp_c,0.00825099
+facility_id_FAC-0024,0.008158943
+facility_id_FAC-0004,0.007860853
+avg_load_pct_last_7d,0.007410117
+manufacturer_id_MFR-003,0.007335193
+inlet_pressure_bar,0.006974441
+facility_id_FAC-0007,0.0068756095
+power_factor,0.0067910138
+vibration_peak_mm_s,0.006679324
+manufacturer_id_MFR-006,0.006494276
+facility_id_FAC-0008,0.006396424
+facility_id_FAC-0005,0.0061980393
+days_since_last_corrective_maintenance,0.0061238413
+observation_dayofweek,0.0059638936
+vibration_difference,0.0059628603
+motor_current_amps,0.005781561
+asset_type_Centrifugal Pump,0.0056595667
+outlet_pressure_bar,0.005652628
+asset_type_Electric Motor,0.0055811675
+ambient_temp_c,0.0055221827
+manufacturer_id_MFR-008,0.0054103425
+observation_day,0.0054031196
+manufacturer_id_MFR-007,0.005389872
+overall_equipment_effectiveness_pct,0.005363904
+asset_type_Conveyor Drive,0.005353398
+observation_year,0.005336862
+differential_pressure_bar,0.005200297
+facility_id_FAC-0025,0.0051697567
+facility_id_FAC-0012,0.0051570926
+manufacturer_id_MFR-010,0.005152727
+facility_id_FAC-0006,0.005105044
+manufacturer_id_MFR-004,0.004952516
+observation_month,0.0046752496
+manufacturer_id_MFR-001,0.004515175
+facility_id_FAC-0011,0.0044726958
+facility_id_FAC-0003,0.004264409
+temperature_difference,0.004034751
+facility_id_FAC-0015,0.00396727
+facility_id_FAC-0023,0.0035322346
+asset_type_Cooling Tower Fan,0.0035102337
+manufacturer_id_MFR-002,0.003390702
+facility_id_FAC-0027,0.0032666717
+facility_id_FAC-0022,0.0032347133
+facility_id_FAC-0026,0.003077608
+facility_id_FAC-0017,0.0029122073
+is_redundant_asset_available,0.002482965
+manufacturer_id_MFR-009,0.0024164435
+asset_type_Compressor,0.001824602
+facility_id_FAC-0014,0.0014793482
+asset_criticality_class,0.0
+asset_type_Hydraulic Unit,0.0
+facility_id_FAC-0002,0.0
+facility_id_FAC-0021,0.0
+facility_id_FAC-0020,0.0
+facility_id_FAC-0019,0.0
+facility_id_FAC-0018,0.0
+facility_id_FAC-0016,0.0
+facility_id_FAC-0013,0.0
+facility_id_FAC-0010,0.0
+facility_id_FAC-0001,0.0
+manufacturer_id_MFR-005,0.0
+facility_id_FAC-0028,0.0
+asset_age_group,0.0
+maintenance_status,0.0
+sensor_alert_rate_30d,0.0
+failure_history,0.0
+calculated_pressure_difference,0.0
+current_imbalance_category,0.0
