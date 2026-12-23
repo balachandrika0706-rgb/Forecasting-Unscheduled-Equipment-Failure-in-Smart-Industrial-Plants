@@ -1,0 +1,6 @@
+Equipment_ID,Prediction,Result,Failure_Probability,Threshold
+EQ-001,0,No failure predicted within 7 days,0.1275,0.35
+EQ-002,1,Failure predicted within 7 days,0.9831,0.35
+EQ-003,1,Failure predicted within 7 days,0.9911,0.35
+EQ-004,1,Failure predicted within 7 days,0.8329,0.35
+EQ-005,1,Failure predicted within 7 days,0.991,0.35

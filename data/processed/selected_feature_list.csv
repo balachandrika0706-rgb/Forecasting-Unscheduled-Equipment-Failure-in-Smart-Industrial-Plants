@@ -1,0 +1,26 @@
+Selected Features
+vibration_rms_mm_s
+vibration_kurtosis
+vibration_peak_mm_s
+ai_health_index_score
+asset_age_years
+num_sensor_alerts_last_7d
+acoustic_emission_db
+bearing_temp_c
+current_imbalance_pct
+vibration_trend_7d_delta
+bearing_temp_trend_7d_delta_c
+num_sensor_alerts_last_30d
+motor_winding_temp_c
+vibration_severity_ratio
+power_factor
+facility_id
+motor_current_amps
+avg_load_pct_last_7d
+operating_hours_since_last_pm
+asset_model_generation
+temperature_difference_c
+overall_equipment_effectiveness_pct
+prior_failures_last_12m
+operating_environment
+asset_type

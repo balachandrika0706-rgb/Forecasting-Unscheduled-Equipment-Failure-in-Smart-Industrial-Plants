@@ -3,55 +3,147 @@ import pickle
 import pandas as pd
 from pathlib import Path
 
-# 1. Get project root directory
+
+# Project directories
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# 2. Load trained model
-with open(BASE_DIR / "models" / "final_xgboost_model.pkl", "rb") as file:
-    model = pickle.load(file)
-
-# 3. Load selected threshold
-with open(BASE_DIR / "models" / "final_threshold.pkl", "rb") as file:
-    threshold = pickle.load(file)
-
-# 4. Get expected feature names from model
-FEATURE_COLUMNS = model.get_booster().feature_names
-
-print("Model loaded successfully!")
-print("Threshold:", threshold)
-print("Expected features:", len(FEATURE_COLUMNS))
+MODEL_PATH = BASE_DIR / "models" / "final_model.pkl"
 
 
-# 5. Prediction function
-def predict_failure(input_data):
+# Load the saved model bundle
+with open(MODEL_PATH, "rb") as file:
+    model_bundle = pickle.load(file)
 
-    # Convert input into DataFrame
-    input_df = pd.DataFrame(input_data).copy()
 
-    # Check for missing features
-    missing_features = [
-        col for col in FEATURE_COLUMNS
+model = model_bundle["model"]
+THRESHOLD = model_bundle["threshold"]
+
+INPUT_COLUMNS = model_bundle["input_columns"]
+
+
+def prepare_input(input_data):
+    """
+    Validate input and prepare equipment data
+    for model prediction.
+    """
+
+    input_df = pd.DataFrame([input_data])
+
+    missing_columns = [
+        col for col in INPUT_COLUMNS
         if col not in input_df.columns
     ]
 
-    if missing_features:
+    if missing_columns:
         raise ValueError(
-            f"Missing required features: {missing_features}"
+            f"Missing input columns: {missing_columns}"
         )
 
-    # Arrange features in the correct order
-    input_df = input_df[FEATURE_COLUMNS]
+    input_df = input_df[INPUT_COLUMNS].copy()
 
-    # Generate failure probabilities
+    # Convert observation date
+    input_df["observation_date"] = pd.to_datetime(
+        input_df["observation_date"],
+        errors="raise"
+    )
+
+    # Extract date features
+    input_df["year"] = input_df["observation_date"].dt.year
+    input_df["month"] = input_df["observation_date"].dt.month
+    input_df["day_of_week"] = (
+        input_df["observation_date"].dt.day_of_week
+    )
+    input_df["day_of_year"] = (
+        input_df["observation_date"].dt.day_of_year
+    )
+
+    input_df = input_df.drop(
+        columns=["observation_date"]
+    )
+
+    return input_df
+
+
+def predict_equipment_failure(input_data):
+    """
+    Predict whether equipment will experience
+    an unscheduled failure within the next 7 days.
+    """
+
+    prepared_data = prepare_input(input_data)
+
+    failure_probability = model.predict_proba(
+        prepared_data
+    )[0][1]
+
+    prediction = int(
+        failure_probability >= THRESHOLD
+    )
+
+    return {
+        "prediction": prediction,
+        "result": (
+            "Failure predicted within 7 days"
+            if prediction == 1
+            else "No failure predicted within 7 days"
+        ),
+        "failure_probability": round(
+            float(failure_probability), 4
+        ),
+        "threshold": THRESHOLD
+    }
+
+
+def predict_from_csv(file_path):
+    """
+    Generate predictions for multiple equipment records.
+    """
+
+    input_df = pd.read_csv(file_path)
+
+    missing_columns = [
+        col for col in INPUT_COLUMNS
+        if col not in input_df.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing input columns: {missing_columns}"
+        )
+
+    input_df = input_df[INPUT_COLUMNS].copy()
+
+    input_df["observation_date"] = pd.to_datetime(
+        input_df["observation_date"],
+        errors="raise"
+    )
+
+    input_df["year"] = input_df["observation_date"].dt.year
+    input_df["month"] = input_df["observation_date"].dt.month
+    input_df["day_of_week"] = (
+        input_df["observation_date"].dt.day_of_week
+    )
+    input_df["day_of_year"] = (
+        input_df["observation_date"].dt.day_of_year
+    )
+
+    input_df = input_df.drop(
+        columns=["observation_date"]
+    )
+
     probabilities = model.predict_proba(input_df)[:, 1]
 
-    # Apply selected threshold
-    predictions = (probabilities >= threshold).astype(int)
+    predictions = (
+        probabilities >= THRESHOLD
+    ).astype(int)
 
-    # Prepare results
     results = pd.DataFrame({
-        "Failure_Probability": probabilities,
-        "Predicted_Failure": predictions
+        "failure_probability": probabilities,
+        "prediction": predictions
+    })
+
+    results["result"] = results["prediction"].map({
+        0: "No failure predicted within 7 days",
+        1: "Failure predicted within 7 days"
     })
 
     return results

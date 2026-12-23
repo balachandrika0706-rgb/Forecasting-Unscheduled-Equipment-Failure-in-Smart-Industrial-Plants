@@ -1,8 +1,0 @@
-Metric,Test Score
-Accuracy,0.708974
-Precision,0.300904
-Recall,0.763509
-F1 Score,0.43168
-F2 Score,0.583956
-ROC-AUC,0.815949
-Average Precision,0.555672
